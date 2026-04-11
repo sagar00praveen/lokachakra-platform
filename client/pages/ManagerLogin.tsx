@@ -2,12 +2,24 @@ import Layout from "@/components/Layout";
 import { Lock, Mail, Eye, EyeOff, LogIn } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { cn } from "@/lib/utils";
+
+const roles = [
+  { id: 'student', label: 'Student' },
+  { id: 'returnToWork', label: 'Return to Work' },
+  { id: 'recruiter', label: 'Recruiter / Startup' },
+  { id: 'college', label: 'College' },
+  { id: 'lokaHR', label: 'LokaHR' },
+  { id: 'manager', label: 'Manager' },
+  { id: 'admin', label: 'Admin' }
+];
 
 export default function ManagerLogin() {
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     email: "",
-    password: ""
+    password: "",
+    role: "student"
   });
 
   const navigate = useNavigate();
@@ -15,8 +27,12 @@ export default function ManagerLogin() {
   const [isLoading, setIsLoading] = useState(false);
 
   const handleReset = () => {
-    setFormData({ email: "", password: "" });
+    setFormData({ email: "", password: "", role: "student" });
     setError("");
+  };
+
+  const handleRoleSelect = (roleId: string) => {
+    setFormData((prev) => ({ ...prev, role: roleId }));
   };
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -39,7 +55,12 @@ export default function ManagerLogin() {
         console.log("✅ Login successful");
         localStorage.setItem("managerToken", data.token);
         localStorage.setItem("managerInfo", JSON.stringify(data.manager));
-        navigate("/"); // Redirect to home or dashboard
+
+        if (formData.role === "student" || data.manager?.role === "student") {
+          navigate("/student-portal");
+        } else {
+          navigate("/"); // Redirect to home or dashboard
+        }
       } else {
         setError(data.message || "Login failed. Please try again.");
       }
@@ -51,7 +72,7 @@ export default function ManagerLogin() {
     }
   };
 
-  const isFormValid = formData.email && formData.password;
+  const isFormValid = formData.email && formData.password && formData.role;
 
   return (
     <Layout showFooter={false}>
@@ -62,11 +83,11 @@ export default function ManagerLogin() {
             <div className="hidden lg:flex flex-col justify-center p-16 bg-[#F4F8FF]">
               <div className="mb-12">
                 <h2 className="text-5xl font-black text-text-dark mb-6 leading-tight">
-                  Manager Access <br />
+                  Portal Access <br />
                   <span className="text-[#0030D1]">Lokachakra</span>
                 </h2>
                 <p className="text-xl text-text-muted font-bold leading-relaxed">
-                  Secure portal for administrators and ecosystem managers to oversee operations and growth.
+                  Secure unified portal for all students, recruiters, partners and ecosystem administrators.
                 </p>
               </div>
               <div className="space-y-6">
@@ -98,6 +119,41 @@ export default function ManagerLogin() {
               </div>
 
               <form onSubmit={handleLogin} className="space-y-8">
+
+                {/* Role Selection */}
+                <div className="space-y-3">
+                  <label className="text-lg font-black text-text-dark ml-2">Who is logging in?</label>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                    {roles.map((r) => (
+                      <div
+                        key={r.id}
+                        onClick={() => handleRoleSelect(r.id)}
+                        className={cn(
+                          "cursor-pointer border-2 rounded-2xl p-3 flex flex-col items-center justify-center gap-2 transition-all text-center h-full min-h-[80px]",
+                          formData.role === r.id
+                            ? "border-[#0030D1] bg-blue-50/50 text-[#0030D1] shadow-sm transform scale-[1.02]"
+                            : "border-gray-100 bg-white text-gray-400 hover:border-gray-200 hover:bg-gray-50"
+                        )}
+                      >
+                        <div className="flex items-center gap-2">
+                          <div className={cn(
+                            "w-4 h-4 rounded-full border-2 flex flex-shrink-0 items-center justify-center",
+                            formData.role === r.id ? "border-[#0030D1]" : "border-gray-300"
+                          )}>
+                            {formData.role === r.id && <div className="w-2 h-2 bg-[#0030D1] rounded-full" />}
+                          </div>
+                          <span className={cn(
+                            "font-bold text-sm leading-tight",
+                            formData.role === r.id ? "text-text-dark" : "text-gray-500"
+                          )}>
+                            {r.label}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
                 <div className="space-y-3">
                   <label className="text-lg font-black text-text-dark ml-2">Email ID</label>
                   <div className="relative">
@@ -105,7 +161,7 @@ export default function ManagerLogin() {
                     <input
                       type="email"
                       required
-                      placeholder="manager@lokachakra.in"
+                      placeholder="user@lokachakra.in"
                       className="w-full pl-16 pr-8 py-5 rounded-[24px] bg-blue-50/50 border-2 border-transparent focus:border-[#0030D1] focus:bg-white outline-none transition-all text-lg font-medium"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}

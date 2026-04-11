@@ -9,6 +9,11 @@ import contactRoutes from "./routes/contactRoutes";
 import authRoutes from "./routes/authRoutes";
 import newsRoutes from "./routes/newsRoutes";
 import { handleDemo } from "./routes/demo";
+import rfpRoutes from "./routes/rfpRoutes";
+import jobsRoutes from "./routes/jobsRoutes";
+import hackathonRoutes from "./routes/hackathonRoutes";
+import { getStudentDetails, createStudentDetails } from "./routes/studentDetails";
+import managerRoutes from "./routes/managerRoutes";
 
 export function createServer() {
   const app = express();
@@ -35,6 +40,13 @@ export function createServer() {
   app.use("/api/contact", contactRoutes);
   app.use("/api/auth", authRoutes);
   app.use("/api/news", newsRoutes);
+  app.use("/api/rfp", rfpRoutes);
+  app.use("/api/jobs", jobsRoutes);
+  app.use("/api/hackathons", hackathonRoutes);
+  app.use("/api/managers", managerRoutes);
+
+  app.get("/api/student-details/:email", getStudentDetails);
+  app.post("/api/student-details", createStudentDetails);
 
   // Error Handling (Must be last)
   app.use(errorHandler);

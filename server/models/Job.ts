@@ -6,6 +6,7 @@ export interface IJob extends Document {
     location: string;
     type: string;
     tags: string[];
+    isDeleted: boolean;
 }
 
 const JobSchema: Schema = new Schema(
@@ -15,8 +16,10 @@ const JobSchema: Schema = new Schema(
         location: { type: String, required: true },
         type: { type: String, required: true }, // e.g., 'Full-time', 'Part-time'
         tags: [{ type: String }],
+        isDeleted: { type: Boolean, default: false }
     },
     { timestamps: true }
 );
 
-export default mongoose.models.Job || mongoose.model<IJob>("Job", JobSchema);
+const Job = (mongoose.models.Job as mongoose.Model<IJob>) || mongoose.model<IJob>("Job", JobSchema);
+export default Job;

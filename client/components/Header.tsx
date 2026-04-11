@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, ChevronRight, Menu, X, Sun } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -7,8 +7,32 @@ import { Container } from "./ui/container";
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
-  const navLinks = [
+  const managerInfoStr = localStorage.getItem("managerInfo");
+  const isLoggedIn = !!managerInfoStr;
+  let portalPath = "/";
+  let userRole = "";
+
+  if (managerInfoStr) {
+    try {
+      const user = JSON.parse(managerInfoStr);
+      userRole = user.role;
+      if (user.role === 'student') portalPath = "/student-portal";
+      else if (user.role === 'returnToWork') portalPath = "/return-to-work-portal";
+      else if (user.role === 'recruiter' || user.role === 'startup') portalPath = "/recruiter-portal";
+      else if (user.role === 'college') portalPath = "/college-portal";
+      else if (user.role === 'lokaHR') portalPath = "/lokahr-portal";
+    } catch (e) { }
+  }
+
+  const handleLogout = () => {
+    localStorage.removeItem("managerToken");
+    localStorage.removeItem("managerInfo");
+    navigate("/login");
+  };
+
+  let navLinks = [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about" },
     { name: "Return to Work", href: "/return-to-work" },
@@ -28,6 +52,21 @@ export default function Header() {
     { name: "News & Updates", href: "/news" },
     { name: "Contact Us", href: "/contact" },
   ];
+
+  if (userRole === "student") {
+    navLinks = navLinks.filter(link => link.name !== "Return to Work" && link.name !== "Programs" && link.name !== "Services");
+  } else if (userRole === "admin") {
+    // Replace standard navigation with Database Collections for Admins
+    navLinks = [
+      { name: "Users", href: "/admin/managers" },
+      { name: "Ecosystem Registrations", href: "/admin/registrations-ecosystem" },
+      { name: "RTW Registrations", href: "/admin/registrations-rtw" },
+      { name: "Jobs", href: "/admin/jobs" },
+      { name: "Hackathons", href: "/admin/hackathons" },
+      { name: "RFPs", href: "/admin/rfps" },
+      { name: "Contact Forms", href: "/admin/contact" },
+    ];
+  }
 
   return (
     <header className="z-50 relative">
@@ -84,18 +123,46 @@ export default function Header() {
               <button className="p-2 rounded-full border border-white/20 text-white hover:bg-white/10 transition">
                 <Sun className="w-4 h-4 md:w-5 md:h-5" />
               </button>
-              <Link
-                to="/feedback"
-                className="px-6 py-2.5 rounded-full border border-white text-white font-bold text-[14px] hover:bg-white/10 transition"
-              >
-                Feedback
-              </Link>
-              <Link
-                to="/manager-login"
-                className="px-6 py-2.5 rounded-full bg-white text-[#0047ff] font-bold text-[14px] hover:bg-gray-100 transition shadow-lg"
-              >
-                Manager Login
-              </Link>
+              {userRole === 'admin' ? (
+                <button
+                  onClick={handleLogout}
+                  className="px-6 py-2.5 rounded-full border border-white text-white font-bold text-[14px] hover:bg-white/10 transition"
+                >
+                  Logout
+                </button>
+              ) : (
+                <>
+                  <Link
+                    to="/feedback"
+                    className="px-6 py-2.5 rounded-full border border-white text-white font-bold text-[14px] hover:bg-white/10 transition"
+                  >
+                    Feedback
+                  </Link>
+                  {isLoggedIn ? (
+                    <>
+                      <Link
+                        to={portalPath}
+                        className="px-6 py-2.5 rounded-full bg-white text-[#0047ff] font-bold text-[14px] hover:bg-gray-100 transition shadow-lg"
+                      >
+                        Profile
+                      </Link>
+                      <button
+                        onClick={handleLogout}
+                        className="px-6 py-2.5 rounded-full border border-white text-white font-bold text-[14px] hover:bg-white/10 transition"
+                      >
+                        Logout
+                      </button>
+                    </>
+                  ) : (
+                    <Link
+                      to="/login"
+                      className="px-6 py-2.5 rounded-full bg-white text-[#0047ff] font-bold text-[14px] hover:bg-gray-100 transition shadow-lg"
+                    >
+                      Login
+                    </Link>
+                  )}
+                </>
+              )}
             </div>
 
             {/* Mobile Menu Button */}
@@ -149,20 +216,55 @@ export default function Header() {
                   </div>
                 ))}
                 <div className="flex flex-col gap-4 pt-8 border-t border-white/20">
-                  <Link
-                    to="/feedback"
-                    className="w-full px-5 py-4 rounded-full border border-white text-white font-bold text-lg text-center"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Feedback
-                  </Link>
-                  <Link
-                    to="/manager-login"
-                    className="w-full px-5 py-4 rounded-full bg-white text-[#0047ff] font-bold text-lg text-center"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Manager Login
-                  </Link>
+                  {userRole === 'admin' ? (
+                    <button
+                      onClick={() => {
+                        handleLogout();
+                        setIsMenuOpen(false);
+                      }}
+                      className="w-full px-5 py-4 rounded-full border border-white text-white font-bold text-lg text-center"
+                    >
+                      Logout
+                    </button>
+                  ) : (
+                    <>
+                      <Link
+                        to="/feedback"
+                        className="w-full px-5 py-4 rounded-full border border-white text-white font-bold text-lg text-center"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Feedback
+                      </Link>
+                      {isLoggedIn ? (
+                        <>
+                          <Link
+                            to={portalPath}
+                            className="w-full px-5 py-4 rounded-full bg-white text-[#0047ff] font-bold text-lg text-center"
+                            onClick={() => setIsMenuOpen(false)}
+                          >
+                            Profile
+                          </Link>
+                          <button
+                            onClick={() => {
+                              handleLogout();
+                              setIsMenuOpen(false);
+                            }}
+                            className="w-full px-5 py-4 rounded-full border border-white text-white font-bold text-lg text-center"
+                          >
+                            Logout
+                          </button>
+                        </>
+                      ) : (
+                        <Link
+                          to="/login"
+                          className="w-full px-5 py-4 rounded-full bg-white text-[#0047ff] font-bold text-lg text-center"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Login
+                        </Link>
+                      )}
+                    </>
+                  )}
                 </div>
               </div>
             </div>

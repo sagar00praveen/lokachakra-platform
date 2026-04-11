@@ -1,0 +1,351 @@
+{
+  "rfpbids": [
+    {
+      "_id": "69ca08c6dcc68530c26fac68",
+      "title": "Agentic AI Multi-Agent Coordinator Framework",
+      "description": "We are an early stage startup looking to build a multi-agent orchestrated backend for our fintech product. Looking for senior protocol developers to bid on this request.",
+      "budgetRange": "$15K - $25K",
+      "domain": "Agentic Systems",
+      "requirements": [
+        "Python",
+        "LangChain",
+        "Docker",
+        "AWS"
+      ],
+      "deadline": "2026-04-30T05:23:18.768Z",
+      "status": "open",
+      "isDeleted": false,
+      "__v": 0,
+      "createdAt": "2026-03-30T05:23:18.842Z",
+      "updatedAt": "2026-03-30T05:23:18.842Z"
+    },
+    {
+      "_id": "69ca08c6dcc68530c26fac69",
+      "title": "Zero Knowledge Proof Authentication Layer",
+      "description": "Seeking an advanced Web3 developer to audit and construct a ZK proof layer for enterprise logins.",
+      "budgetRange": "$30K - $50K",
+      "domain": "Blockchain / Web3",
+      "requirements": [
+        "Rust",
+        "zk-SNARKs",
+        "Solidity",
+        "Cryptography"
+      ],
+      "deadline": "2026-05-30T05:23:18.770Z",
+      "status": "open",
+      "isDeleted": false,
+      "__v": 0,
+      "createdAt": "2026-03-30T05:23:18.842Z",
+      "updatedAt": "2026-03-30T05:23:18.842Z"
+    }
+  ],
+  "tracks": [
+    {
+      "_id": "69ca08c6dcc68530c26fac5c",
+      "name": "AI / ML / GenAI",
+      "__v": 0,
+      "createdAt": "2026-03-30T05:23:18.837Z",
+      "updatedAt": "2026-03-30T05:23:18.837Z"
+    },
+    {
+      "_id": "69ca08c6dcc68530c26fac5d",
+      "name": "Agentic Systems",
+      "__v": 0,
+      "createdAt": "2026-03-30T05:23:18.837Z",
+      "updatedAt": "2026-03-30T05:23:18.837Z"
+    }
+  ],
+  "pagecontents": [],
+  "jobs": [
+    {
+      "_id": "69ca08c6dcc68530c26fac65",
+      "title": "LLM Developers-Senior AI/ML Engineer",
+      "experience": "2-6 Years Experience",
+      "location": "Hyderabad / Remote",
+      "type": "Full-time",
+      "tags": [
+        "LLM",
+        "Python",
+        "PyTorch",
+        "NLP"
+      ],
+      "isDeleted": false,
+      "__v": 0,
+      "createdAt": "2026-03-30T05:23:18.840Z",
+      "updatedAt": "2026-03-30T05:23:18.840Z"
+    },
+    {
+      "_id": "69ca08c6dcc68530c26fac66",
+      "title": "Senior Blockchain Developer",
+      "experience": "3-5 Years Experience",
+      "location": "Hyderabad",
+      "type": "Full-time",
+      "tags": [
+        "Solana",
+        "Rust",
+        "Web3"
+      ],
+      "isDeleted": false,
+      "__v": 0,
+      "createdAt": "2026-03-30T05:23:18.840Z",
+      "updatedAt": "2026-03-30T05:23:18.840Z"
+    }
+  ],
+  "categories": [
+    {
+      "_id": "69ca08c6dcc68530c26fac50",
+      "name": "Students",
+      "type": "stakeholder",
+      "__v": 0,
+      "createdAt": "2026-03-30T05:23:18.830Z",
+      "updatedAt": "2026-03-30T05:23:18.830Z"
+    },
+    {
+      "_id": "69ca08c6dcc68530c26fac51",
+      "name": "Founders / CO-Founders",
+      "type": "stakeholder",
+      "__v": 0,
+      "createdAt": "2026-03-30T05:23:18.831Z",
+      "updatedAt": "2026-03-30T05:23:18.831Z"
+    }
+  ],
+  "lokachakra_student_details": [
+    {
+      "_id": "69ba2dc234967c1ab9d621d8",
+      "email": "student@lokachakra.in",
+      "name": "John Student",
+      "age": 21,
+      "address": "123 University Avenue, Academic City, State 10101",
+      "phoneNumber": "+1 (555) 123-4567",
+      "createdAt": "2026-03-18T04:44:50.089Z",
+      "updatedAt": "2026-03-18T04:44:50.089Z",
+      "__v": 0
+    }
+  ],
+  "recruiterdetails": [
+    {
+      "_id": "69cac49fcb3b51c119320921",
+      "userId": "69ca08c7dcc68530c26fac71",
+      "companyName": "xys",
+      "designation": "hg",
+      "contactNumber": "88888888888",
+      "completedProfile": true,
+      "createdAt": "2026-03-30T18:44:47.105Z",
+      "updatedAt": "2026-03-30T18:44:47.105Z",
+      "__v": 0
+    }
+  ],
+  "rfpapplications": [],
+  "managers": [
+    {
+      "_id": "69b8e0df2b61adeb90278357",
+      "email": "student@lokachakra.in",
+      "password": "$2b$10$F8g8ctkSCWrovTCIlQw3iuKatWFA8XhKAZOwoUdjEYavIjpbI2T5a",
+      "role": "student",
+      "createdAt": "2026-03-17T05:04:31.743Z",
+      "updatedAt": "2026-03-17T05:04:31.743Z",
+      "__v": 0
+    },
+    {
+      "_id": "69b8e0df2b61adeb90278359",
+      "email": "returntowork@lokachakra.in",
+      "password": "$2b$10$yYfo4Cad/E3/A4/lZdnZzubj5MM9iWLPuU/M7k5ovZK8ki7FY9Rfa",
+      "role": "returnToWork",
+      "createdAt": "2026-03-17T05:04:31.815Z",
+      "updatedAt": "2026-03-17T05:04:31.815Z",
+      "__v": 0
+    }
+  ],
+  "feedbacks": [],
+  "registrations": [
+    {
+      "_id": "69b8e0e3751ff51692ed3249",
+      "fullName": "Alice Smith",
+      "email": "alice@example.com",
+      "countryCode": "+1",
+      "phone": "555-0100",
+      "city": "New York",
+      "state": "NY",
+      "country": "USA",
+      "experience": "5+ years",
+      "summary": "Experienced frontend developer looking to return to work.",
+      "background": "Former lead developer at Tech Corp.",
+      "roleSeeking": "Senior Frontend Engineer",
+      "hybridPreference": "Remote",
+      "tracks": [
+        "Agentic Systems"
+      ],
+      "contributeLive": "Yes",
+      "availableFrom": "2026-04-01",
+      "availableTo": "Open",
+      "timeFrom": "09:00",
+      "timeTo": "17:00",
+      "format": "Full-Time",
+      "howHeard": "LinkedIn",
+      "driveLink": "https://google.com",
+      "isDeleted": false,
+      "createdAt": "2026-03-17T05:04:35.960Z",
+      "updatedAt": "2026-03-17T05:04:35.960Z",
+      "__v": 0
+    },
+    {
+      "_id": "69b8e0e3751ff51692ed324a",
+      "fullName": "Bob Johnson",
+      "email": "bob.j@example.com",
+      "countryCode": "+44",
+      "phone": "7700-900000",
+      "city": "London",
+      "state": "LND",
+      "country": "UK",
+      "experience": "2-4 years",
+      "summary": "Data scientist returning to the field.",
+      "background": "University research assistant",
+      "roleSeeking": "Data Analyst",
+      "hybridPreference": "Hybrid",
+      "tracks": [
+        "AI / ML / GenAI"
+      ],
+      "contributeLive": "No",
+      "availableFrom": "2026-05-01",
+      "availableTo": "Open",
+      "timeFrom": "10:00",
+      "timeTo": "18:00",
+      "format": "Part-Time",
+      "howHeard": "Twitter",
+      "driveLink": "https://google.com",
+      "isDeleted": false,
+      "createdAt": "2026-03-17T05:04:35.960Z",
+      "updatedAt": "2026-03-17T05:04:35.960Z",
+      "__v": 0
+    }
+  ],
+  "ecosystemregistrations": [
+    {
+      "_id": "69b8e0e3751ff51692ed324d",
+      "fullName": "Charlie Startup",
+      "email": "charlie@innovate.co",
+      "countryCode": "+91",
+      "phone": "9876543210",
+      "city": "Bangalore",
+      "state": "Karnataka",
+      "country": "India",
+      "experience": "Founder",
+      "summary": "Building a next-gen blockchain solution.",
+      "background": "Serial entrepreneur",
+      "roleSeeking": "Investment / Partnership",
+      "hybridPreference": "On-site",
+      "tracks": [
+        "Blockchain / Web3 / Smart Contracts"
+      ],
+      "contributeLive": "Yes",
+      "availableFrom": "Immediate",
+      "availableTo": "Open",
+      "timeFrom": "any",
+      "timeTo": "any",
+      "format": "Collaboration",
+      "howHeard": "Event",
+      "driveLink": "https://google.com",
+      "isDeleted": false,
+      "createdAt": "2026-03-17T05:04:35.966Z",
+      "updatedAt": "2026-03-17T05:04:35.966Z",
+      "__v": 0
+    }
+  ],
+  "startupdetails": [
+    {
+      "_id": "69cb2f49cd270f599b2615e0",
+      "userId": "69ca08c7dcc68530c26fac73",
+      "companyName": "54132",
+      "industry": "4512",
+      "contactNumber": "351202316510",
+      "completedProfile": true,
+      "createdAt": "2026-03-31T02:19:53.396Z",
+      "updatedAt": "2026-03-31T02:19:53.396Z",
+      "__v": 0
+    }
+  ],
+  "users": [
+    {
+      "_id": "69ca08c6dcc68530c26fac6b",
+      "name": "Sagar Praveen",
+      "email": "sagar@example.com",
+      "role": "startup",
+      "isDeleted": false,
+      "createdAt": "2026-03-30T05:23:18.845Z",
+      "updatedAt": "2026-03-30T05:23:18.845Z",
+      "__v": 0
+    }
+  ],
+  "contacts": [
+    {
+      "_id": "69b8e0e3751ff51692ed3250",
+      "name": "Edward Nigma",
+      "email": "eddie@riddles.com",
+      "countryCode": "+1",
+      "phone": "555-1234",
+      "message": "pojkm",
+      "isDeleted": false,
+      "createdAt": "2026-03-17T05:04:35.969Z",
+      "updatedAt": "2026-03-18T04:38:03.336Z",
+      "__v": 0
+    },
+    {
+      "_id": "69b8e0e3751ff51692ed324f",
+      "name": "Diana Prince",
+      "email": "diana@amazon.com",
+      "countryCode": "+1",
+      "phone": "555-0199",
+      "message": "I am interested in partnering with Lokachakra for our university programs.",
+      "isDeleted": false,
+      "createdAt": "2026-03-17T05:04:35.969Z",
+      "updatedAt": "2026-03-17T05:04:35.969Z",
+      "__v": 0
+    }
+  ],
+  "news": [
+    {
+      "_id": "69ca08c7dcc68530c26fac80",
+      "title": "Decentralized Governance Model",
+      "category": "Innovation",
+      "date": "February 2026",
+      "content": "We've released our whitepaper on decentralized governance focusing on how academic and industry partners can co-create value within the Lokachain.",
+      "imageUrl": "",
+      "isDeleted": false,
+      "createdAt": "2026-03-30T05:23:19.450Z",
+      "updatedAt": "2026-03-30T05:23:19.450Z",
+      "__v": 0
+    },
+    {
+      "_id": "69ca08c7dcc68530c26fac7f",
+      "title": "Lokachakra Alpha Launch Phase 1",
+      "category": "Announcement",
+      "date": "March 2026",
+      "content": "The first phase of our decentralized ecosystem is now live for waitlist participants. We are onboarding students and founders to begin the iterative refinement of our innovation tracks.",
+      "imageUrl": "",
+      "isDeleted": false,
+      "createdAt": "2026-03-30T05:23:19.450Z",
+      "updatedAt": "2026-03-30T05:23:19.450Z",
+      "__v": 0
+    }
+  ],
+  "logindetails": [
+    {
+      "_id": "69ca08c6dcc68530c26fac6d",
+      "email": "student@lokachakra.in",
+      "password": "$2b$10$ke4Gf0gnv3GonkMiOSHfa.RZG49up72B2tx1bFd/GAqzifY2Vqt8i",
+      "role": "student",
+      "createdAt": "2026-03-30T05:23:18.848Z",
+      "updatedAt": "2026-03-30T05:23:18.848Z",
+      "__v": 0
+    },
+    {
+      "_id": "69ca08c6dcc68530c26fac6f",
+      "email": "returntowork@lokachakra.in",
+      "password": "$2b$10$aLvrH6fhH4Xof72.Gq9yQ.CVkq2MSG98QuV511nOcGoV1wlmCDWAi",
+      "role": "returnToWork",
+      "createdAt": "2026-03-30T05:23:18.930Z",
+      "updatedAt": "2026-03-30T05:23:18.930Z",
+      "__v": 0
+    }
+  ]
+}

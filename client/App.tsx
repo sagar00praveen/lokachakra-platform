@@ -21,6 +21,15 @@ import BrowseJobs from "./pages/BrowseJobs";
 import PostJob from "./pages/PostJob";
 import RfpBids from "./pages/RfpBids";
 import NotFound from "./pages/NotFound";
+import CollegePortal from "./pages/CollegePortal";
+import PostHackathon from "./pages/PostHackathon";
+
+import ProtectedRoute from "./components/ProtectedRoute";
+import StudentPortal from "./pages/StudentPortal";
+import ReturnToWorkPortal from "./pages/ReturnToWorkPortal";
+import RecruiterPortal from "./pages/RecruiterPortal";
+import LokaHRPortal from "./pages/LokaHRPortal";
+import AdminPortal from "./pages/AdminPortal";
 
 const queryClient = new QueryClient();
 
@@ -31,20 +40,60 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
+          {/* Public Routes */}
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<AboutUs />} />
           <Route path="/contact" element={<ContactUs />} />
           <Route path="/return-to-work" element={<ReturnToWork />} />
           <Route path="/register-rtw" element={<RegisterRTW />} />
           <Route path="/register-ecosystem" element={<RegisterEcosystem />} />
-          <Route path="/feedback" element={<Feedback />} />
-          <Route path="/ecosystem" element={<Ecosystem />} />
-          <Route path="/lokachain" element={<Lokachain />} />
-          <Route path="/browse-jobs" element={<BrowseJobs />} />
-          <Route path="/post-a-job" element={<PostJob />} />
-          <Route path="/rfp-bids" element={<RfpBids />} />
-          <Route path="/manager-login" element={<ManagerLogin />} />
-          <Route path="/news" element={<NewsUpdates />} />
+          <Route path="/login" element={<ManagerLogin />} />
+
+          {/* Protected Routes */}
+          <Route element={<ProtectedRoute allowedRoles={['student', 'returnToWork', 'recruiter', 'startup', 'college', 'lokaHR', 'manager', 'admin']} />}>
+            <Route path="/browse-jobs" element={<BrowseJobs />} />
+            <Route path="/rfp-bids" element={<RfpBids />} />
+            <Route path="/news" element={<NewsUpdates />} />
+            <Route path="/ecosystem" element={<Ecosystem />} />
+            <Route path="/lokachain" element={<Lokachain />} />
+            <Route path="/feedback" element={<Feedback />} />
+          </Route>
+
+          {/* Posting Privileges */}
+          <Route element={<ProtectedRoute allowedRoles={['recruiter', 'startup', 'college', 'manager']} />}>
+            <Route path="/post-a-job" element={<PostJob />} />
+          </Route>
+
+          <Route element={<ProtectedRoute allowedRoles={['college', 'manager']} />}>
+            <Route path="/post-hackathon" element={<PostHackathon />} />
+          </Route>
+
+          {/* Portal Dashboards */}
+          <Route element={<ProtectedRoute allowedRoles={['student']} />}>
+            <Route path="/student-portal" element={<StudentPortal />} />
+          </Route>
+
+          <Route element={<ProtectedRoute allowedRoles={['returnToWork']} />}>
+            <Route path="/rtw-portal" element={<ReturnToWorkPortal />} />
+          </Route>
+
+          <Route element={<ProtectedRoute allowedRoles={['recruiter', 'startup', 'manager']} />}>
+            <Route path="/recruiter-portal" element={<RecruiterPortal />} />
+          </Route>
+
+          <Route element={<ProtectedRoute allowedRoles={['college', 'manager']} />}>
+            <Route path="/college-portal" element={<CollegePortal />} />
+          </Route>
+
+          <Route element={<ProtectedRoute allowedRoles={['lokaHR', 'manager']} />}>
+            <Route path="/lokahr-portal" element={<LokaHRPortal />} />
+          </Route>
+
+          {/* Admin Routes */}
+          <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+            <Route path="/admin/:collection" element={<AdminPortal />} />
+          </Route>
+
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
