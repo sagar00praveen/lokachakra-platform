@@ -19,10 +19,11 @@ export default function Header() {
       const user = JSON.parse(managerInfoStr);
       userRole = user.role;
       if (user.role === 'student') portalPath = "/student-portal";
-      else if (user.role === 'returnToWork') portalPath = "/return-to-work-portal";
+      else if (user.role === 'returnToWork') portalPath = "/rtw-portal";
       else if (user.role === 'recruiter' || user.role === 'startup') portalPath = "/recruiter-portal";
       else if (user.role === 'college') portalPath = "/college-portal";
       else if (user.role === 'lokaHR') portalPath = "/lokahr-portal";
+      else if (user.role === 'manager') portalPath = "/manager-portal";
     } catch (e) { }
   }
 
@@ -55,6 +56,41 @@ export default function Header() {
 
   if (userRole === "student") {
     navLinks = navLinks.filter(link => link.name !== "Return to Work" && link.name !== "Programs" && link.name !== "Services");
+  } else if (userRole === "returnToWork") {
+    navLinks = [
+      { name: "Home", href: "/" },
+      { name: "About Us", href: "/about" },
+      { name: "News & Updates", href: "/news" },
+      { name: "Apply for Jobs", href: "/browse-jobs" },
+    ];
+  } else if (userRole === "lokaHR") {
+    navLinks = [
+      { name: "Home", href: "/" },
+      { name: "About Us", href: "/about" },
+      { name: "Job Applications", href: "/lokahr-portal?tab=jobs" },
+      { name: "RTW Registrations", href: "/lokahr-portal?tab=rtw" },
+      { name: "Hackathons Registrations", href: "/lokahr-portal?tab=hackathons" },
+      { name: "News & Updates", href: "/news" },
+    ];
+  } else if (userRole === "manager") {
+    navLinks = [
+      { name: "Home", href: "/" },
+      { name: "About Us", href: "/about" },
+      { name: "Job Applications", href: "/manager-portal?tab=jobs" },
+      { name: "RTW Registrations", href: "/manager-portal?tab=rtw" },
+      { name: "Hackathons Registrations", href: "/manager-portal?tab=hackathons" },
+      { name: "Manage News", href: "/manager-portal?tab=news" },
+    ];
+  } else if (userRole === "college") {
+    navLinks = [
+      { name: "Home", href: "/" },
+      { name: "About Us", href: "/about" },
+      { name: "Post a Job", href: "/post-a-job" },
+      { name: "Post Hackathon", href: "/post-hackathon" },
+      { name: "Manage Students", href: "/manage-students" },
+      { name: "News & Updates", href: "/news" },
+      { name: "Contact Us", href: "/contact" },
+    ];
   } else if (userRole === "admin") {
     // Replace standard navigation with Database Collections for Admins
     navLinks = [
@@ -140,12 +176,14 @@ export default function Header() {
                   </Link>
                   {isLoggedIn ? (
                     <>
-                      <Link
-                        to={portalPath}
-                        className="px-6 py-2.5 rounded-full bg-white text-[#0047ff] font-bold text-[14px] hover:bg-gray-100 transition shadow-lg"
-                      >
-                        Profile
-                      </Link>
+                      {userRole !== 'college' && userRole !== 'lokaHR' && userRole !== 'manager' && (
+                        <Link
+                          to={portalPath}
+                          className="px-6 py-2.5 rounded-full bg-white text-[#0047ff] font-bold text-[14px] hover:bg-gray-100 transition shadow-lg"
+                        >
+                          Profile
+                        </Link>
+                      )}
                       <button
                         onClick={handleLogout}
                         className="px-6 py-2.5 rounded-full border border-white text-white font-bold text-[14px] hover:bg-white/10 transition"
@@ -237,13 +275,15 @@ export default function Header() {
                       </Link>
                       {isLoggedIn ? (
                         <>
-                          <Link
-                            to={portalPath}
-                            className="w-full px-5 py-4 rounded-full bg-white text-[#0047ff] font-bold text-lg text-center"
-                            onClick={() => setIsMenuOpen(false)}
-                          >
-                            Profile
-                          </Link>
+                          {userRole !== 'college' && userRole !== 'lokaHR' && userRole !== 'manager' && (
+                            <Link
+                              to={portalPath}
+                              className="w-full px-5 py-4 rounded-full bg-white text-[#0047ff] font-bold text-lg text-center"
+                              onClick={() => setIsMenuOpen(false)}
+                            >
+                              Profile
+                            </Link>
+                          )}
                           <button
                             onClick={() => {
                               handleLogout();

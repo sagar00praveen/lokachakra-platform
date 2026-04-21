@@ -28,13 +28,13 @@ export default function CollegePortal() {
                             <p className="text-gray-500">Organize and announce coding competitions and tech events.</p>
                         </Link>
 
-                        <div className="bg-white p-8 rounded-[32px] shadow-sm border border-gray-100 opacity-70 cursor-not-allowed">
-                            <div className="w-14 h-14 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center mb-6">
+                        <Link to="/manage-students" className="bg-white p-8 rounded-[32px] shadow-sm hover:shadow-md transition-all border border-gray-100 group">
+                            <div className="w-14 h-14 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                                 <Users className="w-7 h-7" />
                             </div>
                             <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Manage Students</h3>
-                            <p className="text-gray-500">View student profiles and track their applications (Coming Soon).</p>
-                        </div>
+                            <p className="text-gray-500">View student profiles and track their applications.</p>
+                        </Link>
                     </div>
                 </Container>
             </div>

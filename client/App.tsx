@@ -23,12 +23,14 @@ import RfpBids from "./pages/RfpBids";
 import NotFound from "./pages/NotFound";
 import CollegePortal from "./pages/CollegePortal";
 import PostHackathon from "./pages/PostHackathon";
+import ManageStudents from "./pages/ManageStudents";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import StudentPortal from "./pages/StudentPortal";
 import ReturnToWorkPortal from "./pages/ReturnToWorkPortal";
 import RecruiterPortal from "./pages/RecruiterPortal";
 import LokaHRPortal from "./pages/LokaHRPortal";
+import ManagerPortal from "./pages/ManagerPortal";
 import AdminPortal from "./pages/AdminPortal";
 
 const queryClient = new QueryClient();
@@ -66,6 +68,7 @@ const App = () => (
 
           <Route element={<ProtectedRoute allowedRoles={['college', 'manager']} />}>
             <Route path="/post-hackathon" element={<PostHackathon />} />
+            <Route path="/manage-students" element={<ManageStudents />} />
           </Route>
 
           {/* Portal Dashboards */}
@@ -87,6 +90,10 @@ const App = () => (
 
           <Route element={<ProtectedRoute allowedRoles={['lokaHR', 'manager']} />}>
             <Route path="/lokahr-portal" element={<LokaHRPortal />} />
+          </Route>
+
+          <Route element={<ProtectedRoute allowedRoles={['manager']} />}>
+            <Route path="/manager-portal" element={<ManagerPortal />} />
           </Route>
 
           {/* Admin Routes */}
